@@ -1,0 +1,78 @@
+<div class="container">
+
+    	<div class="form-container">
+        	<div class="formulario">
+            	<h2>Sergio Poveda</h2>
+            	<form method="POST">
+                	<label for="email">Correo electrónico:</label>
+                	<input id="email" class="form-control" type="email" id="email" name="email">
+
+                	<label for="password">Contraseña:</label>
+                	<input id="password" class="form-control" type="password" id="password" name="password">
+
+                	<div class="g-recaptcha mt-1" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+
+                	<div class="mt-1">
+                    	<button type="submit" onclick="javascript: login()">Entrar</button>
+                	</div>
+            	</form>
+        	</div>
+    	</div>
+
+    	<div id="info" class="card">
+    	</div>
+
+	</div>
+
+	<script>
+
+    	function login() {
+        	//Capturar los valores
+        	const email = document.getElementById("email").value;
+        	const password = document.getElementById("password").value;
+
+        	//Validación de datos
+        	if (email == "" || password == "") {
+            	console.warn("Formulario vacio")
+        	}
+
+        	console.log({
+            	"email": email,
+            	"password": password
+        	});
+
+        	fetch(`https://pokeapi.co/api/v2/pokemon/${email}`)
+            	.then(respuesta => {
+                	if (!respuesta.ok) {
+                    	throw new Error(`HTTP error: ${respuesta.status}`);
+                	}
+                	return respuesta.json();
+            	})
+            	.then(data => {
+
+                	var info = document.getElementById("info");
+               	 
+                	info.innerHTML = `
+                	<p>Nombre del pokemon: ${data.name}</p>
+                	<br>
+                	`;
+
+                	var habilidades = data.abilities;
+
+                	console.log(habilidades);
+
+                	habilidades.forEach(habilidad => {
+                    	var a = habilidad.ability.name;
+                    	info.innerHTML += `
+                    	<p>Habilidad: ${a}</p>
+                    	`;
+                	});
+
+                	console.log(data);
+            	})
+            	.catch(error => {
+                	console.error(`Error: ${error}`);
+            	});
+
+    	}
+	</script>
